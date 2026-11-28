@@ -1,5 +1,29 @@
 [
   {
+    "slug": "AlarmZaVazduh",
+    "title": "Alarm za vazduh",
+    "category": "Web app",
+    "date": "2026",
+    "description": "A citizen-led air quality hub for Serbia, built as a single Laravel Blade page with a custom-built client-side app: live station readings, WHO guideline checks, health advice by group and hand-drawn SVG charts comparing pollutants and stations over 24 hours or 7 days. Station data comes from the shared TraceTheToxin Supabase through a cached API layer (one query per cache window for all visitors, last-good fallback if the database is down, incremental history top-ups in the browser), while news, education and documents live in the project's own Supabase database. A pollution report map built with Leaflet follows the TraceTheToxin app's wizard, limits pins to 5 km from the reporter's location, and links reports to nearby factories by wind direction. A ready-made complaint e-mail to the inspection feeds a live report counter. The admin panel uses passwordless e-mail one-time-code login on Supabase Auth, restricted to the organization domain and protected by row-level security. It manages news with drafts, scheduled posts and photo galleries, plus documents, evidence, findings, reports, announcements and FAQ with reordering and private file attachments served by signed URLs. Available in Latin and Cyrillic with light and dark themes.",
+    "cover": "projects/AlarmZaVazduh/AlarmZaVazduh-cover.webp",
+    "tags": [
+      "Laravel",
+      "Supabase Auth & RLS",
+      "Leaflet.js",
+      "Cached API",
+      "Vanilla JS"
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "url": "https://alarmzavazduh.com/"
+      }
+    ],
+    "type": "app",
+    "embed": "",
+    "featured": false
+  },
+  {
     "slug": "MealRoulette",
     "title": "Meal Roulette",
     "category": "Web app",
