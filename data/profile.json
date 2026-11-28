@@ -1,31 +1,37 @@
 {
   "experience": [
     {
-      "company": "ALICETECH",
-      "website": "https://www.alice-tech.com/",
-      "positions": [
-        {
-          "role": "3D Artist & Animator",
-          "date": "Dec 2025 – Present",
-          "bullets": [
-            "Creating high-quality 3D assets, renderings and animations for commercial projects."
-          ],
-          "links": []
-        }
-      ]
-    },
-    {
       "company": "FREELANCE / SELF-EMPLOYED",
       "positions": [
         {
-          "role": "3D Artist & Animator",
+          "role": "Web & App Developer / 3D Artist",
           "date": "Apr 2013 – Present",
           "bullets": [
+            "Designed, built and deployed web apps end to end on the TraceTheStuff platform, including TraceTheBreak and TraceTheToxin: map-based PWAs with social sign-in, push notifications, offline map caching, multilingual UI, admin and moderation dashboards, and data export.",
+            "Built Alarm za vazduh, a public air quality hub with a cached API layer over Supabase, passwordless admin login with row-level security, and a content admin panel, plus Meal Roulette, an offline-first recipe and meal-planning PWA.",
+            "Developed paid interactive WebGL experiences and browser-based 3D applications in Unity, and maintain StrTools, a MAXScript toolkit for 3ds Max released since 2015.",
+            "Use AI-assisted development tools to speed up delivery and debugging.",
             "Worked with HKS Architects, Haskell Architects and Shine United for close to a decade, producing architectural visualization and animation for major U.S. hospital and healthcare campuses.",
             "Delivered stills and animation for cancer centers, children's hospitals, neuroscience and musculoskeletal institutes, and academic medical systems, supporting design development, marketing and fundraising.",
             "Taking on additional independent projects across residential, hospitality and commercial visualization."
           ],
           "links": [
+            {
+              "label": "TraceTheBreak",
+              "url": "https://break.tracethestuff.com/"
+            },
+            {
+              "label": "TraceTheToxin",
+              "url": "https://toxin.tracethestuff.com/"
+            },
+            {
+              "label": "Alarm za vazduh",
+              "url": "https://alarmzavazduh.com/"
+            },
+            {
+              "label": "Meal Roulette",
+              "url": "https://strale1988.github.io/MealRoulette/"
+            },
             {
               "label": "Baptist MD Anderson Cancer Center",
               "url": "https://www.hksinc.com/what-we-do/projects/baptist-md-anderson-cancer-center-outpatient-building/"
@@ -65,6 +71,20 @@
               "label": "Jackson Memorial Hospital"
             }
           ]
+        }
+      ]
+    },
+    {
+      "company": "ALICETECH",
+      "website": "https://www.alice-tech.com/",
+      "positions": [
+        {
+          "role": "3D Artist & Animator",
+          "date": "Dec 2025 – Nov 2026",
+          "bullets": [
+            "Created high-quality 3D assets, renderings and animations for commercial projects."
+          ],
+          "links": []
         }
       ]
     },
