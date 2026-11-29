@@ -1,14 +1,6 @@
-[
-  {
-    "version": "0.4.0",
-    "date": "2026-11-29",
-    "file": "projects/StrMail/StrMail-Setup-0.4.0.exe",
-    "size": "~2 MB",
-    "notes": [
-      "Multi-account IMAP/SMTP email with a combined inbox",
-      "Chat apps in the sidebar (WhatsApp, Telegram, Slack, Discord and more)",
-      "Snooze, filters, drafts, undo, keyboard shortcuts",
-      "Web installer, per-user, no admin rights"
-    ]
-  }
-]
+{
+  "updated": "Nov.2026",
+  "versions": [
+    { "version": "0.4.0", "file": "projects/StrMail/StrMail-Setup-0.4.0.exe", "notes": [], "latest": true }
+  ]
+}
