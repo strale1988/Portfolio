@@ -1257,6 +1257,7 @@ async function renderVersions(url, container) {
 
     container.innerHTML = `
       <p class="versions-label">Downloads</p>
+      ${data.note ? `<p class="versions-note">${escapeHtml(data.note)}</p>` : ''}
       <ul class="versions-list">
         ${list.map(v => {
           const name = v.version ? `v${escapeHtml(v.version)}` : 'Download';
@@ -1280,6 +1281,12 @@ async function renderVersions(url, container) {
   }
 }
 
+// Descriptions may hold several paragraphs, separated by a blank line.
+function descriptionHtml(text) {
+  return String(text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+    .map(p => `<p class="app-detail-desc">${p}</p>`).join('');
+}
+
 function openAppDetail(item) {
   const overlay = document.getElementById('app-detail');
   const cover = document.getElementById('app-detail-cover');
@@ -1300,7 +1307,7 @@ function openAppDetail(item) {
     ? [{ label: 'Open in new tab', url: item.embed }, ...item.links]
     : item.links;
   const links = allLinks.length
-    ? `<div class="links-row">${allLinks.map(l => /\.(mzp|zip|ms|mse)(\?|$)/i.test(l.url) ? `<a href="${l.url}" download>${l.label} ↓</a>` : `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}</div>`
+    ? `<div class="links-row">${allLinks.map(l => /\.(mzp|zip|ms|mse|exe|msi)(\?|$)/i.test(l.url) ? `<a href="${l.url}" download>${l.label} ↓</a>` : `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}</div>`
     : '';
   const embed = item.embed
     ? (isTour
@@ -1313,7 +1320,7 @@ function openAppDetail(item) {
   document.getElementById('app-detail-body').innerHTML = `
     <p class="app-meta">${appMeta(item)}</p>
     <h3 id="app-detail-title">${item.title}</h3>
-    ${item.description ? `<p class="app-detail-desc">${item.description}</p>` : ''}
+    ${descriptionHtml(item.description)}
     ${appTags(item)}
     ${embed}
     ${item.versions ? '<div class="versions" id="app-detail-versions"><p class="versions-loading">Loading versions…</p></div>' : ''}
