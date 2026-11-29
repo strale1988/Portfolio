@@ -1,5 +1,25 @@
 [
   {
+    "slug": "StrMail",
+    "title": "StrMail",
+    "category": "Desktop app",
+    "date": "2026",
+    "description": "An all-in-one desktop inbox for Windows: several email accounts and your messaging apps in a single window. Built on Electron with a hand-written vanilla JS interface and a Node.js IMAP/SMTP backend. Any mailbox works, with guided setup for Gmail, iCloud, Yahoo, Outlook, Fastmail, Zoho, GMX and AOL (app-password steps included). Accounts can be colour-coded and sorted into groups, or merged into one combined inbox with a colour bar showing where each message came from.\n\nMail is fast because connections are pooled and reused, new messages are preloaded in the background, and the app keeps running in the system tray with native notifications and an unread badge on the taskbar icon. Reading is privacy-first: message HTML is sanitized and shown in a locked-down frame, remote images stay blocked unless you allow a sender or a single message, and passwords are encrypted with the OS keychain and never reach the interface. Everyday tools include multi-select with Ctrl and Shift, undo for moves, snooze, rule-based filters, saved drafts, search across all mail, Gmail-style keyboard shortcuts, a signature, drag-and-drop attachments, a separate light or dark look for message bodies, and adjustable layout, scaling and accent colour. Optional open tracking runs through a small self-hosted tracker service.\n\nThe sidebar also has a Chats section. It runs WhatsApp, Telegram, Messenger, Instagram, Slack, Discord, Teams, Google Chat, Element, LinkedIn, Zoom and more, plus any self-hosted Mattermost, Rocket.Chat or Zulip server, each as its own official web app inside the window. You sign in once, for example by scanning a QR code, and stay signed in. Every chat gets a sandboxed session with its own cookies, so two accounts of the same app never mix, and chats can only navigate to their own service's domains while other links open in your normal browser. Unread counts show next to each chat, and chats keep running in the tray so notifications still arrive. Removing a chat signs you out and wipes its data.\n\nShips as a roughly 2 MB web installer that downloads the Electron runtime and verifies it against a SHA-256 recorded at build time. It installs per user with no admin rights, keeps your accounts and settings across updates, and can check GitHub for new releases.",
+    "cover": "projects/StrMail/StrMail-cover.webp",
+    "tags": [
+      "Electron",
+      "IMAP / SMTP",
+      "Node.js",
+      "Vanilla JS",
+      "NSIS Installer"
+    ],
+    "links": [],
+    "versions": "projects/StrMail/versions.json",
+    "type": "tool",
+    "embed": "",
+    "featured": false
+  },
+  {
     "slug": "AlarmZaVazduh",
     "title": "Alarm za vazduh",
     "category": "Web app",
