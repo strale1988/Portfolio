@@ -4,6 +4,6 @@
     { "version": "0.5.3.exe", "file": "projects/StrMail/StrMail-Setup-0.5.3.exe", "notes": [], "latest": true },
     { "version": "0.5.3.apk", "file": "projects/StrMail/StrMail-0.5.3.apk", "notes": [], "latest": true },
     { "version": "0.5.0.exe", "file": "projects/StrMail/StrMail-Setup-0.5.0.exe", "notes": []},
-    { "version": "0.5.0.apk", "file": "projects/StrMail/StrMail-0.5.0.apk", "notes": []},
+    { "version": "0.5.0.apk", "file": "projects/StrMail/StrMail-0.5.0.apk", "notes": []}
   ]
 }
