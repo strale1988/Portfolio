@@ -1,8 +1,8 @@
 {
   "updated": "Nov.2026",
   "versions": [
-    { "version": "0.6.5.exe", "file": "projects/StrMail/StrMail-Setup-0.6.5.exe", "notes": [], "latest": true },
-    { "version": "0.6.5.apk", "file": "projects/StrMail/StrMail-0.6.5.apk", "notes": [], "latest": true },
+    { "version": "0.6.6.exe", "file": "projects/StrMail/StrMail-Setup-0.6.6.exe", "notes": [], "latest": true },
+    { "version": "0.6.6.apk", "file": "projects/StrMail/StrMail-0.6.6.apk", "notes": [], "latest": true },
     { "version": "0.6.0.exe", "file": "projects/StrMail/StrMail-Setup-0.6.0.exe", "notes": []},
     { "version": "0.6.0.apk", "file": "projects/StrMail/StrMail-0.6.0.apk", "notes": []},
     { "version": "0.5.3.exe", "file": "projects/StrMail/StrMail-Setup-0.5.3.exe", "notes": []},
