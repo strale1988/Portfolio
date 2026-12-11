@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script>
   (function(){
     var mode = 'system';
@@ -159,12 +159,26 @@
 <div class="lightbox app-detail" id="app-detail" role="dialog" aria-modal="true" aria-labelledby="app-detail-title" aria-hidden="true">
   <button type="button" class="lightbox-close" id="app-detail-close" aria-label="Close">&times;</button>
   <div class="app-detail-panel">
-    <img class="app-detail-cover" id="app-detail-cover" src="" alt="" hidden>
+    <div class="app-detail-hero" id="app-detail-hero" hidden>
+      <div class="app-detail-cover-wrap" id="app-detail-cover-wrap">
+        <img class="app-detail-cover" id="app-detail-cover" src="" alt="">
+        <span class="app-detail-expand" id="app-detail-expand" aria-hidden="true">&#10530; Expand</span>
+      </div>
+      <div class="app-detail-thumbs" id="app-detail-thumbs" hidden></div>
+    </div>
     <div class="app-detail-body" id="app-detail-body"></div>
   </div>
 </div>
 
+<div class="lightbox image-zoom" id="image-zoom" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <button type="button" class="lightbox-close" id="image-zoom-close" aria-label="Close image">&times;</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="image-zoom-prev" aria-label="Previous image">&#8249;</button>
+  <img class="lightbox-img" id="image-zoom-img" src="" alt="">
+  <button type="button" class="lightbox-nav lightbox-next" id="image-zoom-next" aria-label="Next image">&#8250;</button>
+  <p class="lightbox-caption" id="image-zoom-caption"></p>
+</div>
+
 <script src="js/lenis.min.js"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

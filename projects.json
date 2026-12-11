@@ -1,5 +1,63 @@
 [
   {
+    "slug": "ZavrniSam",
+    "title": "ZavrniSam",
+    "category": "Web app",
+    "date": "2026",
+    "description": "Custom furniture you assemble yourself, from an exact drawing. Enter the dimensions and quantities of box-style pieces (wardrobes, shoe cabinets, TV units, desks), see the price instantly, and receive a complete package: an interactive 3D preview, dimensioned technical drawings, a cut list with edge banding, a drilling plan, a hardware list and step-by-step assembly instructions. The cut list is universal, so any panel-cutting shop can use it.\n\nThe ordering flow is built around the customer: a live price and queue position, a 50% deposit via IPS QR code, a watermarked 3D preview with one revision included, then the full PDF package after the final payment. A public queue page shows every order in line, and a directory of cutting shops helps people choose where to cut. Carpenters with full schedules can order drawings too. Available in Latin and Cyrillic.",
+    "cover": "projects/ZavrniSam/ZavrniSam-cover.webp",
+    "tags": [
+      "Interactive 3D",
+      "Online ordering",
+      "Technical drawings",
+      "Cut lists",
+      "Vanilla JS"
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "url": "https://zavrnisam.com/"
+      }
+    ],
+    "type": "app",
+    "embed": "",
+    "featured": false,
+    "images": [
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p04.webp",
+        "caption": "Technical drawing with every dimension"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p01.webp",
+        "caption": "Cut list with edge banding and board layout"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p05.webp",
+        "caption": "Parts list with board, edge and decor face"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p06.webp",
+        "caption": "Production drawings and drilling positions"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p10.webp",
+        "caption": "Assembly steps 1 and 2: preparation and hinge plates"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p11.webp",
+        "caption": "Assembly steps 3 and 4: building the carcass"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p12.webp",
+        "caption": "Assembly steps 5 and 6: back panel and plinth"
+      },
+      {
+        "src": "projects/ZavrniSam/gallery/zavrnisam-p13.webp",
+        "caption": "Assembly steps 7 and 8: shelves, rail and handles"
+      }
+    ]
+  },
+  {
     "slug": "StrMail",
     "title": "StrMail",
     "category": "Desktop & Android app",
@@ -18,7 +76,13 @@
     "versions": "projects/StrMail/versions.json",
     "type": "tool",
     "embed": "",
-    "featured": false
+    "featured": false,
+    "images": [
+      {
+        "src": "projects/StrMail/gallery/strmail-inbox.webp",
+        "caption": "Combined inbox with accounts, groups and chats (sample data)"
+      }
+    ]
   },
   {
     "slug": "AlarmZaVazduh",

@@ -1131,6 +1131,9 @@ async function loadAppItems() {
       versions: p.versions || '',
       embed: p.embed || '',
       cover: p.cover || '',
+      images: (p.images || []).map(x => typeof x === 'string'
+        ? { src: x, caption: '' }
+        : { src: x.src || x.file || '', caption: x.caption || '' }).filter(x => x.src),
       featured: p.featured || false
     }));
 }
@@ -1290,17 +1293,46 @@ function descriptionHtml(text) {
 function openAppDetail(item) {
   const overlay = document.getElementById('app-detail');
   const cover = document.getElementById('app-detail-cover');
+  const coverWrap = document.getElementById('app-detail-cover-wrap');
+  const hero = document.getElementById('app-detail-hero');
+  const expandChip = document.getElementById('app-detail-expand');
+  const thumbs = document.getElementById('app-detail-thumbs');
 
   const isTour = item.category === 'tour' && item.embed;
+  const hasCover = !!(item.cover && !isTour);
+  const extra = isTour ? [] : (item.images || []);
+  const zoomList = [...(hasCover ? [{ src: item.cover, caption: item.title }] : []), ...extra];
 
-  if (item.cover && !isTour) {
-    cover.hidden = false;
+  hero.hidden = !zoomList.length;
+  cover.hidden = !hasCover;
+  coverWrap.hidden = !hasCover;
+  expandChip.hidden = !hasCover;
+  if (hasCover) {
     cover.alt = item.title;
-    cover.onerror = function () { cover.hidden = true; };
+    cover.onerror = function () { coverWrap.hidden = true; };
     cover.src = item.cover;
+    coverWrap.onclick = () => openImageZoom(zoomList, 0);
   } else {
-    cover.hidden = true;
     cover.removeAttribute('src');
+    coverWrap.onclick = null;
+  }
+
+  thumbs.innerHTML = '';
+  if (zoomList.length > 1) {
+    zoomList.forEach((z, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'app-thumb';
+      b.setAttribute('aria-label', `View image ${i + 1} of ${zoomList.length}${z.caption ? ': ' + z.caption : ''}`);
+      const t = document.createElement('img');
+      t.src = z.src; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async';
+      b.appendChild(t);
+      b.addEventListener('click', () => openImageZoom(zoomList, i));
+      thumbs.appendChild(b);
+    });
+    thumbs.hidden = false;
+  } else {
+    thumbs.hidden = true;
   }
 
   const allLinks = (item.embed && !isTour)
@@ -1344,7 +1376,81 @@ function openAppDetail(item) {
   document.getElementById('app-detail-close').focus();
 }
 
+// ---- Image zoom (cover + extra screenshots, opened from the project detail) ----
+let zoomList = [];
+let zoomIndex = 0;
+
+function imageZoomOpen() {
+  const z = document.getElementById('image-zoom');
+  return !!(z && z.classList.contains('open'));
+}
+
+function updateImageZoom() {
+  const z = document.getElementById('image-zoom');
+  const item = zoomList[zoomIndex];
+  if (!item) return;
+  const img = document.getElementById('image-zoom-img');
+  z.classList.remove('actual');
+  z.scrollTo(0, 0);
+  img.src = item.src;
+  img.alt = item.caption || 'Project image';
+  const count = zoomList.length > 1 ? `${zoomIndex + 1} / ${zoomList.length}` : '';
+  document.getElementById('image-zoom-caption').textContent =
+    [item.caption, count, 'click image for full size'].filter(Boolean).join('  ·  ');
+}
+
+function openImageZoom(list, index) {
+  if (!list || !list.length) return;
+  zoomList = list;
+  zoomIndex = Math.max(0, Math.min(index || 0, list.length - 1));
+  const z = document.getElementById('image-zoom');
+  z.classList.toggle('single', list.length < 2);
+  updateImageZoom();
+  z.classList.add('open');
+  z.setAttribute('aria-hidden', 'false');
+  document.getElementById('image-zoom-close').focus();
+}
+
+function closeImageZoom() {
+  const z = document.getElementById('image-zoom');
+  if (!z) return;
+  z.classList.remove('open', 'actual');
+  z.setAttribute('aria-hidden', 'true');
+  const wrap = document.getElementById('app-detail-cover-wrap');
+  if (wrap && !wrap.hidden && document.getElementById('app-detail').classList.contains('open')) wrap.focus();
+}
+
+function stepImageZoom(delta) {
+  const n = zoomList.length;
+  if (n < 2) return;
+  zoomIndex = (zoomIndex + delta + n) % n;
+  updateImageZoom();
+}
+
+function initImageZoom() {
+  const z = document.getElementById('image-zoom');
+  if (!z) return;
+  document.getElementById('image-zoom-close').addEventListener('click', closeImageZoom);
+  document.getElementById('image-zoom-prev').addEventListener('click', () => stepImageZoom(-1));
+  document.getElementById('image-zoom-next').addEventListener('click', () => stepImageZoom(1));
+  // Images ignore pointer events site-wide, so clicks land on the overlay: a click
+  // on the picture toggles fit / full size, a click on the backdrop closes.
+  z.addEventListener('click', (e) => {
+    if (e.target !== z) return;
+    const r = document.getElementById('image-zoom-img').getBoundingClientRect();
+    const onImage = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (onImage) z.classList.toggle('actual'); else closeImageZoom();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!imageZoomOpen()) return;
+    if (e.key === 'Escape') closeImageZoom();
+    if (e.key === 'ArrowLeft') stepImageZoom(-1);
+    if (e.key === 'ArrowRight') stepImageZoom(1);
+  });
+}
+
 function closeAppDetail(silent) {
+  if (imageZoomOpen()) closeImageZoom();
   const overlay = document.getElementById('app-detail');
   overlay.classList.remove('open');
   if (silent !== true) setHash(`work/${workFilter}`);
@@ -1361,9 +1467,10 @@ function initAppDetail() {
   const overlay = document.getElementById('app-detail');
   if (!overlay) return;
   document.getElementById('app-detail-close').addEventListener('click', closeAppDetail);
+  makeActivatable(document.getElementById('app-detail-cover-wrap'), 'Expand image');
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeAppDetail(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) closeAppDetail();
+    if (e.key === 'Escape' && overlay.classList.contains('open') && !imageZoomOpen()) closeAppDetail();
   });
 }
 
@@ -1798,6 +1905,7 @@ async function init() {
     workItems = [...apps, ...media].sort(compareWorkItems);
     initLightbox();
     initAppDetail();
+    initImageZoom();
     initWorkLoadMore();
     if (!workItems.length) throw new Error('nothing found in projects.json or gallery/gallery.json');
     buildWorkFilters();
