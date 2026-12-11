@@ -898,13 +898,29 @@ html[data-theme-mode="light"] .theme-toggle .ti-light{ display: block; }
 
 .app-detail-panel{
   width: min(1040px, 100%);
-  max-height: 92vh;
+  max-height: calc(100vh - 88px);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--panel);
   border: 1px solid var(--line);
   border-top: 2px solid var(--teal);
 }
+.lightbox.app-detail{ padding-top: 64px; padding-bottom: 24px; }
+.app-detail > .lightbox-close{
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: var(--lightbox-bg);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.app-detail > .lightbox-close:hover{ border-color: var(--teal); }
 .app-detail-hero[hidden]{ display: none; }
 .app-detail-cover-wrap{
   position: relative;
@@ -1111,7 +1127,7 @@ html[data-theme-mode="light"] .theme-toggle .ti-light{ display: block; }
   .app-tile .tag-list{ display: none; }
   .app-caption{ padding: 8px 10px 10px; }
   .app-caption h3{ font-size: 0.95rem; }
-  .lightbox.app-detail{ padding: 16px; }
+  .lightbox.app-detail{ padding: 64px 16px 16px; }
   .app-detail-body{ padding: 20px; }
 }
 

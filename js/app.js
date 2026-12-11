@@ -1318,21 +1318,30 @@ function openAppDetail(item) {
   }
 
   thumbs.innerHTML = '';
+  thumbs.hidden = zoomList.length < 2;
   if (zoomList.length > 1) {
-    zoomList.forEach((z, i) => {
+    // Build one thumbnail per image. A file that fails to load (missing, renamed,
+    // not uploaded yet) is dropped from both the strip and the viewer.
+    const dropBroken = (z, btn) => {
+      const i = zoomList.indexOf(z);
+      if (i >= 0) zoomList.splice(i, 1);
+      btn.remove();
+      if (zoomList.length < 2) thumbs.hidden = true;
+      if (!zoomList.length) hero.hidden = true;
+    };
+    [...zoomList].forEach((z, n) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'app-thumb';
-      b.setAttribute('aria-label', `View image ${i + 1} of ${zoomList.length}${z.caption ? ': ' + z.caption : ''}`);
+      b.setAttribute('aria-label', `View image ${n + 1}${z.caption ? ': ' + z.caption : ''}`);
       const t = document.createElement('img');
-      t.src = z.src; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async';
+      t.alt = ''; t.decoding = 'async';
+      t.addEventListener('error', () => dropBroken(z, b));
+      t.src = z.src;
       b.appendChild(t);
-      b.addEventListener('click', () => openImageZoom(zoomList, i));
+      b.addEventListener('click', () => openImageZoom(zoomList, Math.max(0, zoomList.indexOf(z))));
       thumbs.appendChild(b);
     });
-    thumbs.hidden = false;
-  } else {
-    thumbs.hidden = true;
   }
 
   const allLinks = (item.embed && !isTour)
@@ -1392,6 +1401,12 @@ function updateImageZoom() {
   const img = document.getElementById('image-zoom-img');
   z.classList.remove('actual');
   z.scrollTo(0, 0);
+  img.onerror = () => {
+    zoomList.splice(zoomIndex, 1);
+    if (!zoomList.length) { closeImageZoom(); return; }
+    zoomIndex = Math.min(zoomIndex, zoomList.length - 1);
+    updateImageZoom();
+  };
   img.src = item.src;
   img.alt = item.caption || 'Project image';
   const count = zoomList.length > 1 ? `${zoomIndex + 1} / ${zoomList.length}` : '';
